@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cliffhanger Kit: make an anime episode with Claude</title>
+<meta name="claude:search" content="A product page for a free starter prompt and a five dollar kit for making original vertical anime episodes with Claude. It shows a looping clip from a finished episode in a paper cel frame, three series covers, the full free prompt, a free versus paid comparison, the steps of making an episode, and requirements. Light cool-grey paper with ink text, a red buy button and a dark kit section. Also known as an anime video generator landing page.">
+<meta name="description" content="A free starter prompt, or a $5 kit with the engine, the voice and render pipeline, a Claude skill and a 12-episode sample series. Original vertical anime, made on your own computer.">
+<meta name="theme-color" content="#EDF0F3">
+<link rel="preload" href="assets/shippori-mincho-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#top">Cliffhanger Kit</a>
+  <nav aria-label="Main">
+    <a href="#free">Free prompt</a>
+    <a href="#kit">The kit</a>
+    <a href="#before">Before you buy</a>
+    <a href="legal.html">Legal</a>
+  </nav>
+  <a class="btn btn-small buy-link" href="#kit">Get the kit, $5</a>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>Make an anime episode with Claude.</h1>
+    <p class="lede">Write the script, and your own computer does the rest: voices, a 3D city, captions, music and a finished 1080 by 1920 video. Start with the free prompt. Take the full kit for five dollars.</p>
+    <div class="actions">
+      <a class="btn btn-ghost" href="#free">Read the free prompt</a>
+      <a class="btn btn-buy buy-link" href="#kit">Get the full kit, $5</a>
+    </div>
+    <p class="fine">One payment. No account, no subscription, nothing to install on this site.</p>
+  </div>
+
+  <figure class="cel" aria-labelledby="cel-cap">
+    <div class="cel-sheet" id="cel">
+      <div class="pegs" aria-hidden="true"><i></i><i></i><i></i></div>
+      <video id="heroVideo" class="cel-video" muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" width="540" height="960" aria-label="Nine seconds of a finished episode: a courier stands in a neon street as captions appear">
+        <source src="assets/hero.mp4" type="video/mp4">
+      </video>
+      <div class="xsheet" aria-hidden="true">
+        <div class="ruler"><span class="playhead" id="playhead"></span></div>
+        <p class="counter"><span id="frameNo">0000</span> / 0216 &nbsp; 24 fps</p>
+      </div>
+    </div>
+    <figcaption id="cel-cap">Nine seconds of ZERO HOUR, episode 1, with the sound removed. Every frame was drawn by the engine in the kit.</figcaption>
+  </figure>
+</section>
+
+<!-- PROOF -->
+<section class="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <h2 id="work-h">Three series, one engine</h2>
+    <p class="intro">These covers come from series made with the kit. Each is planned as twelve episodes of about a minute. Same engine, same pipeline, different cast, city and voice.</p>
+    <ul class="covers">
+      <li><img src="assets/cover-zerohour.jpg" width="480" height="854" alt="Cover for ZERO HOUR part 1, a courier in a neon city" loading="lazy"><p><b>ZERO HOUR</b> A city that forgets every midnight, and the courier who remembers.</p></li>
+      <li><img src="assets/cover-shortstack.jpg" width="480" height="854" alt="Cover for SHORT STACK part 1, a basketball scene" loading="lazy"><p><b>SHORT STACK</b> A deaf point guard and a team that learned to play in silence.</p></li>
+      <li><img src="assets/cover-nightclass.jpg" width="480" height="854" alt="Cover for NIGHT CLASS part 2, a dark school hallway" loading="lazy"><p><b>NIGHT CLASS</b> Every night at 3 AM, someone takes attendance in an empty classroom.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FREE PROMPT -->
+<section class="free" id="free" aria-labelledby="free-h">
+  <div class="wrap two">
+    <div class="free-text">
+      <h2 id="free-h">The free starter prompt</h2>
+      <p>Paste it into Claude, fill three brackets, and Claude plans a 40-second episode and builds a single-file animation you can open in a browser. Nothing to sign up for, nothing to unlock.</p>
+      <p>It is the same method we use, cut down to one file. It does not include the 3D city, the voice and timing pipeline, the render queue or the cover tools. Those are the kit.</p>
+      <div class="actions">
+        <button class="btn btn-ink" type="button" id="copyPrompt">Copy the prompt</button>
+        <a class="btn btn-ghost" href="free/starter-prompt.md" download>Download as a file</a>
+      </div>
+      <p class="status" id="copyStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="prompt-box">
+      <pre id="promptText" tabindex="0" aria-label="The starter prompt, scrollable"><code>You are a one-person anime studio. Make one original vertical anime short from the idea below. Do the work in the order given and stop after each numbered step to show me the result.
+
+**My idea:** [one sentence: who wants what, and what stands in the way]
+**Genre and mood:** [for example: cyberpunk thriller, school horror, fantasy comedy]
+**Two characters:** [name and one visual trait each, for example: Juno, orange ponytail, yellow jacket]
+
+**Format rules**
+- 1080 x 1920 (9:16), 24 frames per second, 35 to 45 seconds long.
+- Two characters only. Original names, original designs, no existing franchises or real people.
+- Keep every caption and key action between y = 250 and y = 1500, so the phone interface never covers it.
+
+**Story rules**
+- The first spoken line is a hook. It must make a stranger ask a question within two seconds.
+- Write 8 to 12 spoken lines, each under 14 words.
+- One turn in the middle where the situation gets worse or flips.
+- One funny or surprising beat.
+- End on a cliffhanger line that makes the viewer want the next episode. Do not resolve the story.
+
+**Step 1: Logline and cast.** Give me a one-line logline, then a table of the two characters: name, look (hair, clothes, one colour each), voice (calm, fast, shy), and what each wants in this episode.
+
+**Step 2: Script.** Give me a numbered script. For every line give: the time it starts, who speaks, the exact words, the shot (close-up, wide, over-the-shoulder, insert), and one sentence on what moves. Read the finished script back and fix any line that is slow, vague or over 14 words.
+
+**Step 3: Build.** Write one self-contained file called `reel.html`. It has a 1080 x 1920 canvas and a function `draw(timeSeconds)` that draws any frame from the time alone, with no randomness and no timers. Draw the characters in flat colour with a dark outline. Move the mouth in time with each spoken line. Show captions with the current word highlighted. Add simple background shapes and a slow camera push on every shot. Add `?render` to the URL to stop the clock so each frame can be captured one at a time.
+
+**Step 4: Check.** Open the file, capture frames at 0, 1, 2, 10, 20 and the last second, and look at each one. Tell me what is wrong, fix it, and check again. Do not tell me it works until you have looked at the frames.
+
+**Step 5: Export.** Give me the exact commands to capture every frame to PNG files and join them with ffmpeg into `reel.mp4`. Tell me what to install first and wait for my approval before installing anything.</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- KIT -->
+<section class="kit" id="kit" aria-labelledby="kit-h">
+  <div class="wrap">
+    <h2 id="kit-h">The full kit</h2>
+    <p class="intro">The working studio behind the three series above, as a folder you run yourself.</p>
+
+    <div class="sheets">
+      <div class="sheet sheet-free">
+        <div class="pegs" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>Starter prompt</h3>
+        <p class="price"><span class="amt">Free</span></p>
+        <ul class="inc">
+          <li>The prompt, in full</li>
+          <li>Story rules: hook, turn, cliffhanger</li>
+          <li>A one-file animation Claude builds in your browser</li>
+        </ul>
+        <ul class="exc" aria-label="Not included">
+          <li>3D city engine</li>
+          <li>Voice, timing and render pipeline</li>
+          <li>Claude skill and sample series</li>
+        </ul>
+        <a class="btn btn-ghost" href="#free">Read it above</a>
+      </div>
+
+      <div class="sheet sheet-kit">
+        <div class="pegs" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>Full kit</h3>
+        <p class="price"><span class="amt">$5</span> <span class="once">one payment</span></p>
+        <ul class="inc">
+          <li>Everything in the starter prompt</li>
+          <li><b>The engine:</b> 2D characters with lip movement, a 3D city with six places and seven colour themes, captions, counters, camera moves</li>
+          <li><b>The pipeline:</b> local voices, timing, music and sound effects, frame renderer, encoder, cover maker, render queue, cleanup</li>
+          <li><b>A Claude skill</b> that writes, builds and checks episodes for you</li>
+          <li><b>A 12-episode sample series</b> as script files, to learn from or reshape</li>
+          <li><b>Four prompts:</b> series bible, episode script, review, packaging</li>
+          <li><b>Docs:</b> setup for Windows, macOS and Linux, the script language, troubleshooting</li>
+        </ul>
+        <a class="btn btn-buy buy-link" id="buyMain" href="legal.html#refunds" rel="noopener noreferrer">Buy the kit, $5</a>
+        <p class="note" id="buyNote">Checkout is a page on the payment provider's own site. This site never sees your card.</p>
+      </div>
+    </div>
+
+    <div class="tree-wrap">
+      <h3>What is in the folder</h3>
+      <pre class="tree" tabindex="0" aria-label="File list of the kit"><code>cliffhanger-kit/
+  README.md          what this is
+  SETUP.md           install, then render episode 1
+  SKILL.md           the Claude skill
+  LICENSE.txt        what you may do with it
+  engine.js          2D characters, faces, captions, overlays
+  scene3d.js         the 3D city (three.js)
+  package.json
+  docs/
+    SCRIPT-DSL.md    the script language
+    TROUBLESHOOTING.md
+  prompts/
+    series-bible.md  episode-script.md  qa-review.md  packaging.md
+  tools/
+    zh_lib.py        script language
+    zh_ep01.py       sample episode 1
+    zh_all.py        sample episodes 2 to 12
+    voices.py        local text to speech
+    build.py         timeline, captions, music, mix
+    render.mjs       frames from a headless browser
+    make.sh queue.sh clean.sh
+    cover.mjs        1080 x 1920 covers
+    chars.mjs        transparent character images
+    worldtest.mjs    one still per world
+    synth.py         music and sound effects</code></pre>
+      <p class="small">All plain text files. Open any of them before you run anything.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" aria-labelledby="proc-h">
+  <div class="wrap">
+    <h2 id="proc-h">How one episode gets made</h2>
+    <ol class="steps">
+      <li><h3>Write the script</h3><p>About 250 spoken words, one idea per sentence. Claude can draft it from a series bible. You edit it. The kit's script language turns each sentence into a shot.</p></li>
+      <li><h3>Voice it</h3><p>Kokoro, a free speech model, reads every sentence on your computer. The kit prints the speed in words per minute so you can tune it.</p></li>
+      <li><h3>Cut it</h3><p>The builder times every word, places each shot on the right word, and writes the caption timeline, the music and the sound effects.</p></li>
+      <li><h3>Render it</h3><p>A headless browser draws every frame. A 75-second episode took about six minutes on a laptop with integrated graphics.</p></li>
+      <li><h3>Check it</h3><p>You get the video, a cover and a contact sheet, one image with a frame every few seconds, so you can see problems before you watch.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- BEFORE YOU BUY -->
+<section class="before" id="before" aria-labelledby="before-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="before-h">Before you buy</h2>
+      <p>The kit is for people comfortable running a few commands in a terminal. If that is you, the kit is for you. If it is not, start with the free prompt.</p>
+    </div>
+    <dl class="facts">
+      <dt>You need</dt>
+      <dd>Node.js 20 or newer, Python 3.10 or newer, ffmpeg, about 6 GB of free disk while rendering, and a Claude subscription if you want Claude to write and run the episodes for you.</dd>
+      <dt>Tested on</dt>
+      <dd>Windows. macOS and Linux are covered in the setup guide and have had less testing.</dd>
+      <dt>The look</dt>
+      <dd>Flat 2D characters with dark outlines, standing in a lit 3D city. It is a stylised look, not film-grade animation.</dd>
+      <dt>The voice</dt>
+      <dd>Kokoro voices, downloaded separately (about 350 MB). Check the voice model's own licence if you plan to earn money from the videos.</dd>
+      <dt>What it will not do</dt>
+      <dd>It does not post for you, and it does not write a good story by itself. Your script decides whether an episode works.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" aria-labelledby="trust-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="trust-h">What you can check</h2>
+    </div>
+    <ul class="checks">
+      <li>Payment happens on the payment provider's hosted checkout. This page has no payment form and never handles card details.</li>
+      <li>This site sets no cookies, runs no analytics and loads nothing from other sites. Its security policy blocks it from doing so.</li>
+      <li>The kit is plain text: Python, JavaScript, shell scripts and Markdown. No installer, no compiled files. Read it before you run it.</li>
+      <li>The kit makes no network calls of its own. The only downloads are the ones SETUP.md tells you to make, from the projects that publish them.</li>
+      <li>You may use the videos you make however you like, including selling them. You may not resell the kit. The <a href="legal.html#licence">licence</a> is two paragraphs.</li>
+      <li>Refund terms are on the <a href="legal.html#refunds">legal page</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Questions</h2>
+    <details><summary>Do I need to know how to code?</summary><p>No, but you do need to run commands. Copy them from the setup guide. Claude can write the episode scripts, so most of your work is the story.</p></details>
+    <details><summary>Can I make my own characters and places?</summary><p>Yes. A character is one row in a table in engine.js. A place is a builder function in scene3d.js. The skill file and the script guide show where.</p></details>
+    <details><summary>Do I need a Claude subscription?</summary><p>The engine and pipeline run without it. The skill and the prompts are written for Claude, so a subscription that can run code makes the kit much faster to use.</p></details>
+    <details><summary>Does it need a good graphics card?</summary><p>No. The sample series was rendered on a laptop with integrated graphics. A faster machine finishes sooner.</p></details>
+    <details><summary>Can I sell the videos I make?</summary><p>Yes, if the characters and stories are your own. Do not publish the sample series as yours.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Cliffhanger Kit. Original work, made by one person.</p>
+    <p><a href="legal.html">Privacy, licence and refunds</a> &nbsp; <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
